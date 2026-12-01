@@ -5,7 +5,6 @@
 
 
 def solve():
-    # Welcome to your Python project!
     histogram = {}
     with open("inputfile") as inputfile:
         for line in inputfile:
@@ -15,20 +14,21 @@ def solve():
             else:
                 histogram[num] = 1
 
-    largest = sorted(histogram.items(), key=lambda item: item[1], reverse=True)[:3]
-    smallest = sorted(histogram.items(), key=lambda item: item[1])[:3]
-    print(largest)
+    largest3 = sorted(histogram.items(), key=lambda item: item[1], reverse=True)[:3]
+    smallest3 = sorted(histogram.items(), key=lambda item: item[1])[:3]
 
     product = 1
-    for key, value in largest:
+    for key, value in largest3:
         product *= key
 
+    print("Part 1:")
     print(product)
 
     product = 1
-    for key, value in smallest:
+    for key, value in smallest3:
         product *= key
 
+    print("Part 2:")
     print(product)
 # Press the green button in the gutter to run the script.
 if __name__ == '__main__':
